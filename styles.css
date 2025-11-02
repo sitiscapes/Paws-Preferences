@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #fdf2f8 0%, #faf5ff 50%, #fefce8 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.cat-card {
+    transition: transform 0.3s, opacity 0.3s;
+    transform-origin: center bottom;
+}
+
+.floating-paw {
+    position: absolute;
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+}
+
+.floating-paw i {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+@keyframes float {
+    0% { 
+        transform: translateY(0) rotate(0deg) scale(0.8); 
+    }
+    25% {
+        transform: translateY(-15px) rotate(5deg) scale(0.9);
+    }
+    50% { 
+        transform: translateY(-25px) rotate(0deg) scale(1); 
+    }
+    75% {
+        transform: translateY(-15px) rotate(-5deg) scale(0.9);
+    }
+    100% { 
+        transform: translateY(0) rotate(0deg) scale(0.8); 
+    }
+}
+
+.floating-paw:nth-child(3n) {
+    animation: float 7s ease-in-out infinite;
+}
+
+.floating-paw:nth-child(3n+1) {
+    animation: float 9s ease-in-out infinite;
+}
+
+.floating-paw:nth-child(3n+2) {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes gentle-pulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.4; }
+}
+
+.floating-paw {
+    animation: float 8s ease-in-out infinite, gentle-pulse 5s ease-in-out infinite;
+}
+
+.swipe-right {
+    transform: translateX(200px) rotate(20deg);
+    opacity: 0;
+}
+
+.swipe-left {
+    transform: translateX(-200px) rotate(-20deg);
+    opacity: 0;
+}
+
+.streak-fire {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.loading-spinner {
+    border-top-color: #ec4899;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.header-font {
+    font-family: 'Pacifico';
+}
+
+.cat-image {
+    transition: transform 0.3s;
+}
+
+.cat-image:hover {
+    transform: scale(1.05);
+}
+
+.progress-bar {
+    transition: width 0.5s ease-in-out;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ec4899, #8b5cf6);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #db2777, #7c3aed);
+}
+
+::selection {
+    background-color: #fbcfe8;
+    color: #831843;
+}
+
+@media (max-width: 640px) {
+    .cat-card {
+        height: 70vh;
+    }
+    
+    #cardsContainer {
+        height: 70vh;
+    }
+}
+
+button, .cat-card, .progress-bar {
+    transition: all 0.3s ease;
+}
+
+button:focus {
+    outline: 2px solid #ec4899;
+    outline-offset: 2px;
+}
+
+#likedCatsGrid > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
